@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD RUSH — chain words, beat the clock</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="logo">✦ WORD RUSH</div>
+    <div class="hud">
+      <div class="hud-item" id="hud-timer" title="Time left">⏱ <span id="timer">1:30</span></div>
+      <div class="hud-item" id="hud-score" title="Score">🪙 <span id="score">0</span></div>
+      <button class="icon-btn" id="btn-sound" title="Sound on/off (M)">🔊</button>
+      <button class="icon-btn" id="btn-help" title="How to play (H)">?</button>
+    </div>
+  </header>
+
+  <div class="combo-bar" id="combo-bar" title="Combo streak — submit again within 8 seconds to grow the multiplier">
+    <span class="combo-flame">🔥</span>
+    <span class="combo-label">COMBO</span>
+    <span class="combo-mult" id="combo-mult">×1</span>
+    <span class="streak-label">STREAK</span>
+    <div class="streak-track"><div class="streak-fill" id="streak-fill"></div></div>
+  </div>
+
+  <div class="chain-line" id="chain-line">🔗 Chain: any word to start — then each word must begin with the last letter of the previous word.</div>
+
+  <main class="board-wrap">
+    <div id="grid" aria-label="Letter grid"></div>
+    <svg id="path-svg" aria-hidden="true"></svg>
+  </main>
+
+  <div class="current-word" id="current-word"><span class="cw-label">WORD</span><span id="cw-text">—</span><span id="cw-points"></span></div>
+
+  <div class="actions">
+    <button id="btn-shuffle" class="btn btn-blue" title="Shuffle the letters (S) — resets your combo">⇄ SHUFFLE</button>
+    <button id="btn-submit" class="btn btn-green" title="Submit the word (Enter)">✓ SUBMIT</button>
+  </div>
+
+  <section class="found-panel">
+    <div class="found-head"><span>FOUND WORDS <b id="found-count">0</b></span><span id="best-word">Best: —</span></div>
+    <div id="found-list" class="found-list"><span class="found-empty">No words yet — drag across letters to spell one.</span></div>
+  </section>
+
+  <footer class="foot">📅 DAILY SEED <span id="seed-label">#1203</span> · same grid for everyone today · best score saved on this device</footer>
+
+  <!-- Start screen -->
+  <div class="overlay" id="screen-start">
+    <div class="card">
+      <div class="card-logo">✦ WORD RUSH</div>
+      <p class="tagline">Chain words. Beat the clock.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Drag</b> across touching letters (mouse or finger) to spell a word of 3+ letters, then release or press SUBMIT.</li>
+          <li><b>CHAIN:</b> after your first word, every next word must start with the <b>last letter</b> of the previous word — chain words earn <b>×1.5</b>.</li>
+          <li><b>COMBO:</b> submit again within 8 seconds to grow the multiplier ×2, ×3… — the streak bar shows your window.</li>
+          <li>Longer words pay more. You have <b>90 seconds</b>. SHUFFLE re-rolls the letters but resets your combo.</li>
+        </ol>
+        <p class="keys">Keyboard: arrows move · <b>Space</b> select · <b>Enter</b> submit · <b>S</b> shuffle · <b>Esc</b> cancel</p>
+      </div>
+      <button class="btn btn-green btn-big" id="btn-play">▶ PLAY — 90 SECONDS</button>
+      <p class="seed-note">📅 Daily seed <span id="seed-label-start">#1203</span> — same grid for everyone today</p>
+    </div>
+  </div>
+
+  <!-- Game over screen -->
+  <div class="overlay hidden" id="screen-end">
+    <div class="card">
+      <div class="card-logo small">⏱ TIME!</div>
+      <p class="tagline">Your 90 seconds are up.</p>
+      <div class="final-stats">
+        <div class="stat"><span class="stat-num" id="final-score">0</span><span class="stat-cap">SCORE</span></div>
+        <div class="stat"><span class="stat-num" id="final-words">0</span><span class="stat-cap">WORDS</span></div>
+        <div class="stat"><span class="stat-num" id="final-best">—</span><span class="stat-cap">BEST WORD</span></div>
+        <div class="stat"><span class="stat-num" id="final-combo">×1</span><span class="stat-cap">TOP COMBO</span></div>
+      </div>
+      <div class="final-words" id="final-list"></div>
+      <button class="btn btn-green btn-big" id="btn-again">↻ PLAY AGAIN</button>
+      <button class="btn btn-blue" id="btn-daily">📅 REPLAY DAILY SEED</button>
+      <p class="seed-note">Best on this device: <span id="device-best">0</span></p>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+</div>
+<script src="words.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
